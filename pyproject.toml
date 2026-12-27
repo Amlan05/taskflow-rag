@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobhunt"
+version = "1.0.0"
+description = "Finds, scores and tracks jobs that match your resume"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "python-dotenv>=1.0",
+    "flask>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+prod = ["gunicorn>=22; sys_platform != 'win32'"]
+
+[project.scripts]
+jobhunt = "jobhunt.cli:main"
+jobhunt-web = "jobhunt.web.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"jobhunt.web" = ["templates/*", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 140
+extend-exclude = ["backups"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B007", "B905", "E501", "E741"]

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Hunt Engine</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+<header>
+  <h1>Job Hunt Engine</h1>
+  <nav>
+    <button data-tab="jobs" class="on">Jobs<span class="count" id="c-jobs"></span></button>
+    <button data-tab="posts">Hiring Posts<span class="count" id="c-posts"></span></button>
+    <button data-tab="referrals">Referrals<span class="count" id="c-referrals"></span></button>
+  </nav>
+  <div class="spacer"></div>
+  <button class="btn" id="refresh">Refresh</button>
+  <button class="btn primary" id="runbtn">Run search now</button>
+</header>
+<main>
+  <div class="filters" id="filters">
+    <input type="search" id="q" placeholder="Search title, company, skills...">
+    <label>Min score <input type="number" id="minscore" min="0" max="100" step="5" style="width:70px"></label>
+    <label>Status <select id="status"><option value="">All</option></select></label>
+    <label>Found <select id="days"><option value="1">Today</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="15">15 days</option><option value="9999">All</option></select></label>
+    <label id="tierwrap">Companies <select id="tier"><option value="">All companies</option><option value="*">★ Top companies</option></select></label>
+    <label id="srcwrap">Source <select id="source"><option value="">All</option><option>LinkedIn</option><option>Adzuna</option></select></label>
+    <label><input type="checkbox" id="alumonly"> Has NITR alum</label>
+    <label><input type="checkbox" id="hidedone"> Hide done</label>
+    <label id="agencywrap"><input type="checkbox" id="hideagency" checked> Hide agencies</label>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div id="view"></div>
+</main>
+<div id="runlog"></div>
+<div id="toast"></div>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
